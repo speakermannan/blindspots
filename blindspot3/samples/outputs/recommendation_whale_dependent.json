@@ -1,0 +1,464 @@
+{
+  "evaluation_id": "eval-3430c102907f",
+  "timestamp": "2026-01-17T21:26:22.675170",
+  "ruleset_version": "1.0.0",
+  "game_id": "casino-royale-slots",
+  "snapshot_id": "snap-whale-001",
+  "current_posture": {
+    "health_score": 66.49000000000001,
+    "risk_level": "medium",
+    "lifecycle_fit": 100.0,
+    "trust_alignment": 100.0,
+    "retention_score": 17.17,
+    "monetization_score": 17.0,
+    "trust_score": 20.32,
+    "economy_score": 12.0
+  },
+  "detected_antipatterns": [
+    {
+      "pattern_id": "WHALE_DEPENDENCY",
+      "pattern_name": "Whale Dependency",
+      "severity": "severe",
+      "evidence": {
+        "whale_share_pct": {
+          "actual": 65.0,
+          "threshold": 60,
+          "operator": "gt",
+          "breached": true
+        }
+      },
+      "threshold_breached": "whale_share_pct gt 60 (actual: 65.0)",
+      "description": "Extreme revenue concentration in top spenders creates business risk and may indicate design that exploits compulsive spending behaviors."
+    }
+  ],
+  "recommendations": [
+    {
+      "action_id": "REDUCE_WHALE_DEPENDENCY",
+      "priority": "high",
+      "action": "Diversify revenue sources to reduce whale dependency below 50%",
+      "rationale": "Heavy reliance on top spenders creates business risk and may indicate design patterns that exploit vulnerable players. A healthier distribution improves sustainability and regulatory compliance.",
+      "expected_impact": "Reduced business risk from whale churn, improved player sentiment, more predictable revenue, better regulatory posture.",
+      "risk_if_ignored": "Revenue volatility, potential regulatory scrutiny, reputational damage, and player community backlash.",
+      "requires_approval": true,
+      "suggested_timeline": "review_within_48_hours"
+    }
+  ],
+  "confidence": {
+    "score": 100.0,
+    "calibration_note": "Full data available. Evaluated with ruleset v1.0.0.",
+    "data_completeness": 100.0,
+    "rule_coverage": 100.0
+  },
+  "explanation_trace": [
+    {
+      "step_number": 1,
+      "component": "HealthScorer",
+      "operation": "score_retention",
+      "inputs": {
+        "archetype": "casual",
+        "retention": {
+          "d1": 38.0,
+          "d7": 15.0,
+          "d30": 6.0
+        }
+      },
+      "output": {
+        "score": 17.17,
+        "details": {
+          "d1_actual": 38.0,
+          "d1_threshold": 40,
+          "d1_ratio": 0.95,
+          "d7_actual": 15.0,
+          "d7_threshold": 15,
+          "d7_ratio": 1.0,
+          "d30_actual": 6.0,
+          "d30_threshold": 5,
+          "d30_ratio": 1.2,
+          "weighted_ratio": 1.03
+        }
+      },
+      "rule_applied": "retention_by_archetype"
+    },
+    {
+      "step_number": 2,
+      "component": "HealthScorer",
+      "operation": "score_monetization",
+      "inputs": {
+        "archetype": "casual",
+        "arpdau": 0.45,
+        "payer_conversion_rate": 8.0,
+        "whale_share_pct": 65.0
+      },
+      "output": {
+        "score": 17,
+        "details": {
+          "arpdau": 0.45,
+          "arpdau_thresholds": {
+            "min": 0.05,
+            "good": 0.12,
+            "max": 0.3
+          },
+          "arpdau_score": 8,
+          "payer_conversion_rate": 8.0,
+          "payer_thresholds": {
+            "min": 1.0,
+            "good": 3.0,
+            "max": 8.0
+          },
+          "payer_score": 8,
+          "whale_share_pct": 65.0,
+          "whale_thresholds": {
+            "healthy": 30,
+            "elevated": 45,
+            "concerning": 55,
+            "critical": 70
+          },
+          "whale_score": 1
+        }
+      },
+      "rule_applied": "monetization_balance"
+    },
+    {
+      "step_number": 3,
+      "component": "HealthScorer",
+      "operation": "score_trust",
+      "inputs": {
+        "trust_posture": "aggressive",
+        "refund_rate": 2.5,
+        "complaint_rate": 1.2,
+        "friction_score": 7.0
+      },
+      "output": {
+        "score": 20.32,
+        "details": {
+          "trust_posture": "aggressive",
+          "refund_rate": 2.5,
+          "refund_threshold": 4.0,
+          "refund_score": 8.75,
+          "complaint_rate": 1.2,
+          "complaint_threshold": 2.0,
+          "complaint_score": 7.2,
+          "friction_score_value": 7.0,
+          "friction_threshold": 8.0,
+          "friction_score_points": 4.38
+        }
+      },
+      "rule_applied": "trust_by_posture"
+    },
+    {
+      "step_number": 4,
+      "component": "HealthScorer",
+      "operation": "score_economy",
+      "inputs": {
+        "lifecycle_stage": "maturity",
+        "economy_inflation_index": 1.12,
+        "offer_frequency_daily": 8.0
+      },
+      "output": {
+        "score": 12.0,
+        "details": {
+          "lifecycle_stage": "maturity",
+          "economy_inflation_index": 1.12,
+          "inflation_thresholds": {
+            "deflation_warning": 0.95,
+            "stable_min": 0.98,
+            "stable_max": 1.05,
+            "inflation_warning": 1.1,
+            "inflation_critical": 1.2
+          },
+          "inflation_score": 6,
+          "offer_frequency_daily": 8.0,
+          "offer_threshold": 7,
+          "offer_score": 6.0
+        }
+      },
+      "rule_applied": "economy_health"
+    },
+    {
+      "step_number": 5,
+      "component": "HealthScorer",
+      "operation": "aggregate_final_score",
+      "inputs": {
+        "retention_score": 17.17,
+        "monetization_score": 17,
+        "trust_score": 20.32,
+        "economy_score": 12.0
+      },
+      "output": {
+        "total_health_score": 66.49000000000001
+      },
+      "rule_applied": null
+    },
+    {
+      "step_number": 6,
+      "component": "AntipatternDetector",
+      "operation": "antipattern_not_triggered",
+      "inputs": {
+        "pattern_id": "PREDATORY_LOOP",
+        "conditions_count": 3
+      },
+      "output": {
+        "detected": false,
+        "breached_count": 1,
+        "evidence": {
+          "whale_share_pct": {
+            "actual": 65.0,
+            "threshold": 50,
+            "operator": "gt",
+            "breached": true
+          },
+          "friction_score": {
+            "actual": 7.0,
+            "threshold": 7,
+            "operator": "gt",
+            "breached": false
+          },
+          "offer_frequency_daily": {
+            "actual": 8.0,
+            "threshold": 8,
+            "operator": "gt",
+            "breached": false
+          }
+        }
+      },
+      "rule_applied": "PREDATORY_LOOP"
+    },
+    {
+      "step_number": 7,
+      "component": "AntipatternDetector",
+      "operation": "antipattern_not_triggered",
+      "inputs": {
+        "pattern_id": "REWARD_IMBALANCE",
+        "conditions_count": 2
+      },
+      "output": {
+        "detected": false,
+        "breached_count": 1,
+        "evidence": {
+          "retention.d7": {
+            "actual": 15.0,
+            "threshold": 20,
+            "operator": "lt",
+            "breached": true
+          },
+          "payer_conversion_rate": {
+            "actual": 8.0,
+            "threshold": 10,
+            "operator": "gt",
+            "breached": false
+          }
+        }
+      },
+      "rule_applied": "REWARD_IMBALANCE"
+    },
+    {
+      "step_number": 8,
+      "component": "AntipatternDetector",
+      "operation": "antipattern_not_triggered",
+      "inputs": {
+        "pattern_id": "EXCESSIVE_FRICTION",
+        "conditions_count": 2
+      },
+      "output": {
+        "detected": false,
+        "breached_count": 0,
+        "evidence": {
+          "friction_score": {
+            "actual": 7.0,
+            "threshold": 8,
+            "operator": "gt",
+            "breached": false
+          },
+          "avg_session_length_min": {
+            "actual": 22.0,
+            "threshold": 5,
+            "operator": "lt",
+            "breached": false
+          }
+        }
+      },
+      "rule_applied": "EXCESSIVE_FRICTION"
+    },
+    {
+      "step_number": 9,
+      "component": "AntipatternDetector",
+      "operation": "antipattern_detected",
+      "inputs": {
+        "pattern_id": "WHALE_DEPENDENCY",
+        "conditions": {
+          "whale_share_pct": {
+            "op": "gt",
+            "value": 60
+          }
+        }
+      },
+      "output": {
+        "detected": true,
+        "severity": "severe",
+        "evidence": {
+          "whale_share_pct": {
+            "actual": 65.0,
+            "threshold": 60,
+            "operator": "gt",
+            "breached": true
+          }
+        }
+      },
+      "rule_applied": "WHALE_DEPENDENCY"
+    },
+    {
+      "step_number": 10,
+      "component": "AntipatternDetector",
+      "operation": "skip_rule_context_mismatch",
+      "inputs": {
+        "pattern_id": "AGGRESSIVE_MONETIZATION_EARLY",
+        "context_requirements": "{'lifecycle_stage': [<LifecycleStage.SOFT_LAUNCH: 'soft_launch'>]}"
+      },
+      "output": {
+        "skipped": true,
+        "reason": "context_mismatch"
+      },
+      "rule_applied": "AGGRESSIVE_MONETIZATION_EARLY"
+    },
+    {
+      "step_number": 11,
+      "component": "AntipatternDetector",
+      "operation": "skip_rule_context_mismatch",
+      "inputs": {
+        "pattern_id": "TRUST_DRIFT",
+        "context_requirements": "{'trust_posture': [<TrustPosture.CONSERVATIVE: 'conservative'>]}"
+      },
+      "output": {
+        "skipped": true,
+        "reason": "context_mismatch"
+      },
+      "rule_applied": "TRUST_DRIFT"
+    },
+    {
+      "step_number": 12,
+      "component": "AntipatternDetector",
+      "operation": "antipattern_not_triggered",
+      "inputs": {
+        "pattern_id": "ECONOMY_HYPERINFLATION",
+        "conditions_count": 1
+      },
+      "output": {
+        "detected": false,
+        "breached_count": 0,
+        "evidence": {
+          "economy_inflation_index": {
+            "actual": 1.12,
+            "threshold": 1.2,
+            "operator": "gt",
+            "breached": false
+          }
+        }
+      },
+      "rule_applied": "ECONOMY_HYPERINFLATION"
+    },
+    {
+      "step_number": 13,
+      "component": "AntipatternDetector",
+      "operation": "antipattern_not_triggered",
+      "inputs": {
+        "pattern_id": "SESSION_EXHAUSTION",
+        "conditions_count": 2
+      },
+      "output": {
+        "detected": false,
+        "breached_count": 1,
+        "evidence": {
+          "avg_session_length_min": {
+            "actual": 22.0,
+            "threshold": 3,
+            "operator": "lt",
+            "breached": false
+          },
+          "offer_frequency_daily": {
+            "actual": 8.0,
+            "threshold": 6,
+            "operator": "gt",
+            "breached": true
+          }
+        }
+      },
+      "rule_applied": "SESSION_EXHAUSTION"
+    },
+    {
+      "step_number": 14,
+      "component": "AntipatternDetector",
+      "operation": "antipattern_not_triggered",
+      "inputs": {
+        "pattern_id": "CONVERSION_MANIPULATION",
+        "conditions_count": 1
+      },
+      "output": {
+        "detected": false,
+        "breached_count": 0,
+        "evidence": {
+          "payer_conversion_rate": {
+            "actual": 8.0,
+            "threshold": 25,
+            "operator": "gt",
+            "breached": false
+          }
+        }
+      },
+      "rule_applied": "CONVERSION_MANIPULATION"
+    },
+    {
+      "step_number": 15,
+      "component": "AntipatternDetector",
+      "operation": "summarize_detections",
+      "inputs": {
+        "total_rules_evaluated": 9
+      },
+      "output": {
+        "antipatterns_detected": 1,
+        "pattern_ids": [
+          "WHALE_DEPENDENCY"
+        ]
+      },
+      "rule_applied": null
+    },
+    {
+      "step_number": 16,
+      "component": "RecommendationGenerator",
+      "operation": "recommendation_from_antipattern",
+      "inputs": {
+        "pattern_id": "WHALE_DEPENDENCY",
+        "template_id": "REDUCE_WHALE_DEPENDENCY",
+        "severity": "severe"
+      },
+      "output": {
+        "action_id": "REDUCE_WHALE_DEPENDENCY",
+        "priority": "high"
+      },
+      "rule_applied": "antipattern_to_recommendation:WHALE_DEPENDENCY"
+    },
+    {
+      "step_number": 17,
+      "component": "RecommendationGenerator",
+      "operation": "finalize_recommendations",
+      "inputs": {
+        "total_generated": 1,
+        "after_dedup": 1
+      },
+      "output": {
+        "final_count": 1,
+        "action_ids": [
+          "REDUCE_WHALE_DEPENDENCY"
+        ],
+        "priorities": [
+          "high"
+        ]
+      },
+      "rule_applied": null
+    }
+  ],
+  "ai_narrative": "The casual game 'casino-royale-slots' in maturity phase shows moderately healthy strategy health (score: 66.5/100). Detected concerns: Whale Dependency. Top priority action: Diversify revenue sources to reduce whale dependency below 50%",
+  "ai_questions": [
+    "What resources are available to address the detected anti-patterns?"
+  ],
+  "shadow_mode": false
+}

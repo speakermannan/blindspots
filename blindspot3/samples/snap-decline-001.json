@@ -1,0 +1,22 @@
+{
+  "game_id": "snap-decline-001",
+  "snapshot_id": "snap-decline-001",
+  "archetype": "midcore",
+  "lifecycle_stage": "decline",
+  "trust_posture": "balanced",
+  "arpdau": 0.12,
+  "payer_conversion_rate": 2.5,
+  "whale_share_pct": 52.0,
+  "retention": {
+    "d1": 28.0,
+    "d7": 10.0,
+    "d30": 3.5
+  },
+  "refund_rate": 3.2,
+  "complaint_rate": 1.8,
+  "offer_frequency_daily": 6.0,
+  "friction_score": 6.5,
+  "avg_session_length_min": 8.0,
+  "economy_inflation_index": 1.15,
+  "notes": "Declining midcore game with concerning metrics - for testing AI grounding validation"
+}

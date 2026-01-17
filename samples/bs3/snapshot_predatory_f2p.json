@@ -1,0 +1,22 @@
+{
+  "game_id": "gacha-warriors-extreme",
+  "snapshot_id": "snap-predatory-001",
+  "archetype": "midcore",
+  "lifecycle_stage": "maturity",
+  "trust_posture": "aggressive",
+  "arpdau": 0.85,
+  "payer_conversion_rate": 15.0,
+  "whale_share_pct": 72.0,
+  "retention": {
+    "d1": 35.0,
+    "d7": 12.0,
+    "d30": 4.0
+  },
+  "refund_rate": 4.5,
+  "complaint_rate": 2.8,
+  "offer_frequency_daily": 12.0,
+  "friction_score": 8.5,
+  "avg_session_length_min": 8.0,
+  "economy_inflation_index": 1.18,
+  "notes": "Exhibits multiple predatory patterns - high whale dependency, excessive friction, aggressive offers"
+}

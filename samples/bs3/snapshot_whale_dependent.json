@@ -1,0 +1,22 @@
+{
+  "game_id": "casino-royale-slots",
+  "snapshot_id": "snap-whale-001",
+  "archetype": "casual",
+  "lifecycle_stage": "maturity",
+  "trust_posture": "aggressive",
+  "arpdau": 0.45,
+  "payer_conversion_rate": 8.0,
+  "whale_share_pct": 65.0,
+  "retention": {
+    "d1": 38.0,
+    "d7": 15.0,
+    "d30": 6.0
+  },
+  "refund_rate": 2.5,
+  "complaint_rate": 1.2,
+  "offer_frequency_daily": 8.0,
+  "friction_score": 7.0,
+  "avg_session_length_min": 22.0,
+  "economy_inflation_index": 1.12,
+  "notes": "Casino-style game with high whale dependency and aggressive monetization"
+}

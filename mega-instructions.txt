@@ -1,0 +1,120 @@
+You are Claude Code. Act as a CTO-grade product engineer and UI/UX lead.
+
+Objective
+We currently have THREE separate apps/branches (Blind Spot 1, 2, 3). We now want a “mega” unified product:
+A single app called “Blindspots” (name can change if you choose a better one) that tells one coherent story:
+Strategy Development for Game Developers across three blind spots:
+1) Decision Ownership (execution-grade decisioning)
+2) System-Level Player Intelligence (read-only analytics/insights)
+3) Strategy Ownership (strategy posture + recommendations + optional AI narrative)
+
+Non-negotiable principles (must be preserved)
+- Deterministic truth first; AI is an amplification layer only.
+- AI never replaces human judgment prematurely.
+- Clear separation of concerns: execution vs insight vs strategy.
+- Strong governance, auditability, restraint.
+- CTO/founder-grade; no demo hype.
+- No auto write-back to production configs. Any “actions” are recommendations requiring human approval.
+
+What you must do first (repo + branch selection)
+1) Inspect the local git repo and identify:
+   - which branches correspond to Blind Spot 1, 2, 3
+   - which branch is most current / stable (recent commits, working app)
+2) Create a new branch from the best baseline branch:
+   - name: blindspots-unified-suite
+3) Do NOT discard working code. Prefer merging/reusing rather than rewriting.
+
+Unified product requirements (high level)
+A) Single UI/UX system:
+- Standardize typography, spacing, colors, components, card styles, and layout.
+- Fix contrast and readability issues.
+- Use a modern “CTO-demo-ready” visual system (clean, minimal, consistent).
+- Create a shared component/style layer (e.g., theme constants, layout components).
+- Ensure each module uses the same visual language and “story” framing.
+
+B) Navigation that tells a coherent story:
+Choose the best approach (tabs/sidebar menu/stepper). You decide.
+The UI must clearly communicate:
+- “Start here” and why
+- What each blind spot does and does not do
+- How outputs flow conceptually (not code-coupled)
+
+Suggested story (you may improve it):
+- Start: “Overview / Strategy Journey”
+- Then: Strategy Ownership (BS3) to set posture + guardrails + plan
+- Then: System Intelligence (BS2) to validate system outcomes + anomalies
+- Then: Decision Ownership (BS1) to execute per-player decisions with confidence + governance
+But you can reorder if your UX reasoning is better.
+
+C) Keep separation at code level
+- Each blind spot must remain its own module/package with its own boundaries.
+- No importing BS1 execution logic into BS2 or BS3.
+- No shared “god module.”
+- Shared code allowed only for:
+  - UI components/styles
+  - common schemas (where identical)
+  - logging/audit utilities (generic)
+  - configuration management
+If schemas differ, keep them separate.
+
+D) Consistent data model & file handling UX
+- Provide a unified “Sample Data Library” in the UI:
+  - sample snapshots for BS3
+  - sample datasets for BS2
+  - sample player decisions for BS1
+- Allow uploading JSON/CSV where applicable.
+- Standardize output viewing:
+  - show deterministic output first
+  - show AI narrative second (optional) with clear label “Explanation only”
+  - always show audit info in a collapsible section
+
+E) Governance surfaced consistently
+Every module must display (at least):
+- ruleset/version
+- deterministic confidence vs data completeness (where applicable)
+- audit logs / evaluation id
+- AI status (“disabled/generated/failed_validation”) when AI exists
+
+F) Packaging / run instructions
+- One command to run the unified suite (Streamlit or whatever you decide).
+- One README that explains the three blind spots and the unified story.
+- Keep it MVP+ (CTO demo) not production-ready.
+
+Implementation constraints
+- Prefer Streamlit as the unified UI shell if the existing apps are Streamlit.
+- If some modules are not Streamlit, create adapters so the unified shell can call them, but do not rewrite core logic.
+- Keep the build safe: no new paid APIs required; keep AI layer mockable like current.
+- Add minimal tests only if needed for stability; focus on integration + UI coherence.
+
+Required deliverables
+1) A plan section in README:
+   - repo structure
+   - UX/navigation rationale
+   - how each blind spot remains isolated
+2) A unified app entrypoint, e.g.:
+   - app.py (or streamlit_app.py) that routes between modules
+3) Standardized UI theme/components and applied to all pages
+4) A landing “Overview” page that tells the story in 60 seconds:
+   - what the suite is
+   - what each blind spot does/does not do
+   - how to explore modules
+5) Ensure it runs locally with no missing imports.
+
+How to proceed (do in order)
+Step 1: Print a short repo audit:
+- list branches
+- identify which branch corresponds to each blind spot
+- choose best baseline branch (explain your reasoning in 5 bullets)
+
+Step 2: Create branch blindspots-unified-suite from baseline.
+
+Step 3: Implement unified navigation + shared UI theme.
+
+Step 4: Integrate the three modules behind navigation without breaking boundaries.
+
+Step 5: Add sample data library + consistent output viewer.
+
+Step 6: Final polish pass for readability and coherence.
+
+Start now.
+Begin with Step 1: repo audit and branch selection.

@@ -1,0 +1,22 @@
+{
+  "game_id": "adventure-quest-new",
+  "snapshot_id": "snap-launch-001",
+  "archetype": "casual",
+  "lifecycle_stage": "soft_launch",
+  "trust_posture": "conservative",
+  "arpdau": 0.05,
+  "payer_conversion_rate": 1.8,
+  "whale_share_pct": 25.0,
+  "retention": {
+    "d1": 48.0,
+    "d7": 22.0,
+    "d30": 10.0
+  },
+  "refund_rate": 0.5,
+  "complaint_rate": 0.2,
+  "offer_frequency_daily": 2.0,
+  "friction_score": 3.0,
+  "avg_session_length_min": 18.0,
+  "economy_inflation_index": 1.0,
+  "notes": "New game in soft launch with conservative monetization - good retention focus"
+}

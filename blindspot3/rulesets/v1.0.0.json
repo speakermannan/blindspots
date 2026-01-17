@@ -1,0 +1,226 @@
+{
+  "version": "1.0.0",
+  "name": "Default Strategy Rules",
+  "description": "Initial rule set for monetization strategy evaluation. Phase 1 implementation with deterministic scoring, anti-pattern detection, and bounded recommendations.",
+  "created_at": "2024-01-01T00:00:00Z",
+  "effective_from": "2024-01-01T00:00:00Z",
+  "deprecated_at": null,
+  "scoring_rules": [
+    {
+      "rule_id": "retention_health",
+      "name": "Retention Health Score",
+      "category": "retention",
+      "description": "Evaluates D1/D7/D30 retention against archetype-specific thresholds",
+      "thresholds": [
+        {"metric": "retention.d1", "operator": "gte", "value": 40, "archetype_modifiers": {"hypercasual": 0.875, "casual": 1.0, "midcore": 1.125, "hardcore": 1.25}},
+        {"metric": "retention.d7", "operator": "gte", "value": 15, "archetype_modifiers": {"hypercasual": 0.533, "casual": 1.0, "midcore": 1.333, "hardcore": 1.667}},
+        {"metric": "retention.d30", "operator": "gte", "value": 5, "archetype_modifiers": {"hypercasual": 0.4, "casual": 1.0, "midcore": 1.6, "hardcore": 2.4}}
+      ],
+      "logic": "all",
+      "max_score": 25.0,
+      "weight": 1.0,
+      "rationale": "Retention is the foundation of sustainable monetization. Poor retention indicates fundamental product issues.",
+      "requires_review_if_changed": true
+    },
+    {
+      "rule_id": "monetization_balance",
+      "name": "Monetization Balance Score",
+      "category": "monetization",
+      "description": "Evaluates ARPDAU, payer conversion, and whale dependency",
+      "thresholds": [
+        {"metric": "arpdau", "operator": "between", "value": 0.05, "value_upper": 0.30, "archetype_modifiers": {"hypercasual": 0.33, "casual": 1.0, "midcore": 2.08, "hardcore": 4.17}},
+        {"metric": "payer_conversion_rate", "operator": "between", "value": 1.0, "value_upper": 8.0},
+        {"metric": "whale_share_pct", "operator": "lte", "value": 45}
+      ],
+      "logic": "all",
+      "max_score": 25.0,
+      "weight": 1.0,
+      "rationale": "Balanced monetization ensures sustainable revenue without exploitation.",
+      "requires_review_if_changed": true
+    },
+    {
+      "rule_id": "trust_health",
+      "name": "Trust Health Score",
+      "category": "trust",
+      "description": "Evaluates refund rate, complaint rate, and friction against trust posture thresholds",
+      "thresholds": [
+        {"metric": "refund_rate", "operator": "lte", "value": 2.0, "lifecycle_modifiers": {"conservative": 0.5, "balanced": 1.0, "aggressive": 2.0}},
+        {"metric": "complaint_rate", "operator": "lte", "value": 1.0, "lifecycle_modifiers": {"conservative": 0.5, "balanced": 1.0, "aggressive": 2.0}},
+        {"metric": "friction_score", "operator": "lte", "value": 6.0, "lifecycle_modifiers": {"conservative": 0.67, "balanced": 1.0, "aggressive": 1.33}}
+      ],
+      "logic": "all",
+      "max_score": 25.0,
+      "weight": 1.0,
+      "rationale": "Trust indicators reflect player sentiment and regulatory risk.",
+      "requires_review_if_changed": true
+    },
+    {
+      "rule_id": "economy_health",
+      "name": "Economy Health Score",
+      "category": "economy",
+      "description": "Evaluates economy inflation and offer frequency",
+      "thresholds": [
+        {"metric": "economy_inflation_index", "operator": "between", "value": 0.98, "value_upper": 1.05},
+        {"metric": "offer_frequency_daily", "operator": "lte", "value": 5, "lifecycle_modifiers": {"soft_launch": 0.6, "growth": 1.0, "maturity": 1.4, "decline": 1.2}}
+      ],
+      "logic": "all",
+      "max_score": 25.0,
+      "weight": 1.0,
+      "rationale": "Economy stability and appropriate offer pacing ensure long-term health.",
+      "requires_review_if_changed": true
+    }
+  ],
+  "antipattern_rules": [
+    {
+      "pattern_id": "PREDATORY_LOOP",
+      "name": "Predatory Monetization Loop",
+      "description": "High whale dependency combined with high friction and aggressive offers indicates a predatory loop.",
+      "severity_default": "critical",
+      "conditions": [
+        {"metric": "whale_share_pct", "operator": "gt", "value": 50},
+        {"metric": "friction_score", "operator": "gt", "value": 7},
+        {"metric": "offer_frequency_daily", "operator": "gt", "value": 8}
+      ],
+      "recommended_action_id": "REDUCE_WHALE_DEPENDENCY"
+    },
+    {
+      "pattern_id": "WHALE_DEPENDENCY",
+      "name": "Whale Dependency",
+      "description": "Extreme revenue concentration in top spenders creates business risk.",
+      "severity_default": "severe",
+      "conditions": [
+        {"metric": "whale_share_pct", "operator": "gt", "value": 60}
+      ],
+      "recommended_action_id": "REDUCE_WHALE_DEPENDENCY"
+    },
+    {
+      "pattern_id": "EXCESSIVE_FRICTION",
+      "name": "Excessive Monetization Friction",
+      "description": "High friction driving players away before engagement.",
+      "severity_default": "severe",
+      "conditions": [
+        {"metric": "friction_score", "operator": "gt", "value": 8},
+        {"metric": "avg_session_length_min", "operator": "lt", "value": 5}
+      ],
+      "recommended_action_id": "REDUCE_FRICTION"
+    },
+    {
+      "pattern_id": "REWARD_IMBALANCE",
+      "name": "Reward Imbalance",
+      "description": "Poor retention with high conversion suggests extractive design.",
+      "severity_default": "severe",
+      "conditions": [
+        {"metric": "retention.d7", "operator": "lt", "value": 20},
+        {"metric": "payer_conversion_rate", "operator": "gt", "value": 10}
+      ],
+      "recommended_action_id": "IMPROVE_RETENTION_FIRST"
+    },
+    {
+      "pattern_id": "AGGRESSIVE_MONETIZATION_EARLY",
+      "name": "Aggressive Monetization in Soft Launch",
+      "description": "Heavy monetization before product-market fit.",
+      "severity_default": "warning",
+      "conditions": [
+        {"metric": "offer_frequency_daily", "operator": "gt", "value": 5}
+      ],
+      "severity_modifiers": {"soft_launch": "severe"},
+      "recommended_action_id": "REDUCE_OFFER_FREQUENCY"
+    },
+    {
+      "pattern_id": "ECONOMY_HYPERINFLATION",
+      "name": "Economy Hyperinflation",
+      "description": "Severe economy inflation eroding player trust.",
+      "severity_default": "critical",
+      "conditions": [
+        {"metric": "economy_inflation_index", "operator": "gt", "value": 1.20}
+      ],
+      "recommended_action_id": "STABILIZE_ECONOMY"
+    }
+  ],
+  "recommendation_templates": [
+    {
+      "action_id": "REDUCE_WHALE_DEPENDENCY",
+      "action_template": "Diversify revenue sources to reduce whale dependency below 50%",
+      "rationale_template": "Heavy reliance on top spenders creates business risk and may indicate exploitation.",
+      "expected_impact_template": "Reduced business risk, improved player sentiment, more predictable revenue.",
+      "risk_if_ignored_template": "Revenue volatility, regulatory scrutiny, reputational damage.",
+      "default_priority": "high",
+      "applicable_antipatterns": ["PREDATORY_LOOP", "WHALE_DEPENDENCY"]
+    },
+    {
+      "action_id": "REDUCE_FRICTION",
+      "action_template": "Reduce monetization friction score to acceptable levels",
+      "rationale_template": "High friction is driving players away before engagement.",
+      "expected_impact_template": "Improved retention, longer sessions, better sentiment.",
+      "risk_if_ignored_template": "Continued retention decline, negative reviews.",
+      "default_priority": "high",
+      "applicable_antipatterns": ["EXCESSIVE_FRICTION", "SESSION_EXHAUSTION"]
+    },
+    {
+      "action_id": "REDUCE_OFFER_FREQUENCY",
+      "action_template": "Reduce daily offer frequency to match lifecycle expectations",
+      "rationale_template": "Excessive offers fatigue players and signal desperation.",
+      "expected_impact_template": "Better offer conversion, improved sentiment.",
+      "risk_if_ignored_template": "Offer fatigue, declining conversion rates.",
+      "default_priority": "medium",
+      "applicable_antipatterns": ["AGGRESSIVE_MONETIZATION_EARLY", "SESSION_EXHAUSTION"]
+    },
+    {
+      "action_id": "IMPROVE_RETENTION_FIRST",
+      "action_template": "Focus on retention improvements before monetization optimization",
+      "rationale_template": "High conversion with poor retention indicates extractive design.",
+      "expected_impact_template": "Higher lifetime value, better word-of-mouth.",
+      "risk_if_ignored_template": "Churn spiral, unsustainable CAC.",
+      "default_priority": "urgent",
+      "applicable_antipatterns": ["REWARD_IMBALANCE"]
+    },
+    {
+      "action_id": "STABILIZE_ECONOMY",
+      "action_template": "Implement economy stabilization measures",
+      "rationale_template": "Hyperinflation erodes purchase value and player trust.",
+      "expected_impact_template": "Restored confidence, stable economy.",
+      "risk_if_ignored_template": "Economic collapse, mass refunds.",
+      "default_priority": "urgent",
+      "applicable_antipatterns": ["ECONOMY_HYPERINFLATION"]
+    }
+  ],
+  "archetype_baselines": {
+    "hypercasual": {
+      "d1_retention": 35,
+      "d7_retention": 8,
+      "d30_retention": 2,
+      "arpdau_min": 0.02,
+      "arpdau_good": 0.05,
+      "payer_conversion_good": 2.0
+    },
+    "casual": {
+      "d1_retention": 40,
+      "d7_retention": 15,
+      "d30_retention": 5,
+      "arpdau_min": 0.05,
+      "arpdau_good": 0.12,
+      "payer_conversion_good": 3.0
+    },
+    "midcore": {
+      "d1_retention": 45,
+      "d7_retention": 20,
+      "d30_retention": 8,
+      "arpdau_min": 0.10,
+      "arpdau_good": 0.25,
+      "payer_conversion_good": 5.0
+    },
+    "hardcore": {
+      "d1_retention": 50,
+      "d7_retention": 25,
+      "d30_retention": 12,
+      "arpdau_min": 0.20,
+      "arpdau_good": 0.50,
+      "payer_conversion_good": 8.0
+    }
+  },
+  "approved_by": "Strategy Team",
+  "approval_notes": "Initial ruleset for Phase 1 launch. Thresholds based on industry benchmarks and internal analysis.",
+  "change_log": [
+    "Initial release - Phase 1 implementation"
+  ]
+}

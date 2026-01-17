@@ -1,0 +1,135 @@
+[
+  {
+    "id": "rule_001",
+    "name": "Lapsed Player Discount",
+    "description": "Offer discount to engaged players who haven't purchased recently",
+    "priority": 1,
+    "enabled": true,
+    "conditions": [
+      {
+        "field": "last_purchase_days_ago",
+        "operator": ">=",
+        "value": 14
+      },
+      {
+        "field": "sessions_last_7_days",
+        "operator": ">=",
+        "value": 3
+      }
+    ],
+    "condition_logic": "AND",
+    "action": {
+      "type": "discount",
+      "recommendation": "Offer Discount",
+      "discount_percent": 10,
+      "message": "Welcome back! Here's {discount}% off your next purchase.",
+      "badge_color": "cyan"
+    },
+    "confidence_rules": {
+      "high": {
+        "last_purchase_days_ago": ">=21",
+        "sessions_last_7_days": ">=5"
+      },
+      "medium": {
+        "last_purchase_days_ago": ">=14",
+        "sessions_last_7_days": ">=3"
+      }
+    }
+  },
+  {
+    "id": "rule_002",
+    "name": "Premium Whale Bundle",
+    "description": "Exclusive bundles for top spending players",
+    "priority": 2,
+    "enabled": true,
+    "conditions": [
+      {
+        "field": "spend_percentile",
+        "operator": ">=",
+        "value": 95
+      }
+    ],
+    "condition_logic": "AND",
+    "action": {
+      "type": "premium_bundle",
+      "recommendation": "Premium Bundle",
+      "discount_percent": 0,
+      "message": "Exclusive VIP bundle unlocked! Premium content awaits.",
+      "badge_color": "magenta"
+    },
+    "confidence_rules": {
+      "high": {
+        "spend_percentile": ">=95"
+      }
+    }
+  },
+  {
+    "id": "rule_20260117014423",
+    "name": "My Rule1",
+    "description": "get vip access if they spend than $100",
+    "priority": 10,
+    "enabled": true,
+    "conditions": [
+      {
+        "field": "total_spend",
+        "operator": ">=",
+        "value": 50.0
+      }
+    ],
+    "condition_logic": "AND",
+    "action": {
+      "type": "vip_access",
+      "recommendation": "VIP Access",
+      "discount_percent": 30,
+      "message": "Special offer: {discount}% off your next purchase!",
+      "badge_color": "orange"
+    },
+    "confidence_rules": {}
+  },
+  {
+    "id": "rule_20260117014434",
+    "name": "My Rule1",
+    "description": "get vip access if they spend than $100",
+    "priority": 10,
+    "enabled": true,
+    "conditions": [
+      {
+        "field": "total_spend",
+        "operator": ">=",
+        "value": 50.0
+      }
+    ],
+    "condition_logic": "AND",
+    "action": {
+      "type": "vip_access",
+      "recommendation": "VIP Access",
+      "discount_percent": 30,
+      "message": "Special offer: {discount}% off your next purchase!",
+      "badge_color": "orange"
+    },
+    "confidence_rules": {}
+  },
+  {
+    "id": "rule_20260117115829",
+    "name": "Weekend Warriors",
+    "description": "Gives a 20% discount on weekend.",
+    "priority": 10,
+    "enabled": true,
+    "conditions": [
+      {
+        "field": "is_weekend",
+        "operator": "is_true",
+        "value": null
+      }
+    ],
+    "condition_logic": "AND",
+    "action": {
+      "type": "flash_sale",
+      "recommendation": "Flash sale",
+      "discount_percent": 20,
+      "message": "Special offer: {discount}% off your next purchase!",
+      "badge_color": "cyan"
+    },
+    "confidence_rules": {}
+  }
+]

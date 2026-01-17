@@ -1,0 +1,22 @@
+{
+  "game_id": "snap-launch-001",
+  "snapshot_id": "snap-launch-001",
+  "archetype": "casual",
+  "lifecycle_stage": "soft_launch",
+  "trust_posture": "balanced",
+  "arpdau": 0.08,
+  "payer_conversion_rate": 2.1,
+  "whale_share_pct": 35.0,
+  "retention": {
+    "d1": 38.0,
+    "d7": 15.0,
+    "d30": 5.0
+  },
+  "refund_rate": 1.5,
+  "complaint_rate": 0.8,
+  "offer_frequency_daily": 3.0,
+  "friction_score": 4.5,
+  "avg_session_length_min": 10.0,
+  "economy_inflation_index": 1.02,
+  "notes": "New launch snapshot for testing AI status reporting"
+}

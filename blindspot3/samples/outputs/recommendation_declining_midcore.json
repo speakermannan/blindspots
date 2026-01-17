@@ -1,0 +1,438 @@
+{
+  "evaluation_id": "eval-8da7ae5fd202",
+  "timestamp": "2026-01-17T21:26:22.620293",
+  "ruleset_version": "1.0.0",
+  "game_id": "empire-conquest-online",
+  "snapshot_id": "snap-decline-001",
+  "current_posture": {
+    "health_score": 55.6,
+    "risk_level": "medium",
+    "lifecycle_fit": 100.0,
+    "trust_alignment": 79.91666666666667,
+    "retention_score": 8.89,
+    "monetization_score": 18.0,
+    "trust_score": 9.71,
+    "economy_score": 19.0
+  },
+  "detected_antipatterns": [],
+  "recommendations": [
+    {
+      "action_id": "IMPROVE_RETENTION_METRICS",
+      "priority": "high",
+      "action": "Investigate and address retention decline",
+      "rationale": "Retention metrics are below expected thresholds for this archetype. This is the foundation of sustainable monetization.",
+      "expected_impact": "Larger active player base, improved monetization potential, and better unit economics.",
+      "risk_if_ignored": "Shrinking player base, increasing CAC, and eventual revenue decline.",
+      "requires_approval": true,
+      "suggested_timeline": "review_within_48_hours"
+    }
+  ],
+  "confidence": {
+    "score": 100.0,
+    "calibration_note": "Full data available. No anti-patterns detected. Evaluated with ruleset v1.0.0.",
+    "data_completeness": 100.0,
+    "rule_coverage": 100.0
+  },
+  "explanation_trace": [
+    {
+      "step_number": 1,
+      "component": "HealthScorer",
+      "operation": "score_retention",
+      "inputs": {
+        "archetype": "midcore",
+        "retention": {
+          "d1": 28.0,
+          "d7": 10.0,
+          "d30": 3.5
+        }
+      },
+      "output": {
+        "score": 8.89,
+        "details": {
+          "d1_actual": 28.0,
+          "d1_threshold": 45,
+          "d1_ratio": 0.622,
+          "d7_actual": 10.0,
+          "d7_threshold": 20,
+          "d7_ratio": 0.5,
+          "d30_actual": 3.5,
+          "d30_threshold": 8,
+          "d30_ratio": 0.438,
+          "weighted_ratio": 0.533
+        }
+      },
+      "rule_applied": "retention_by_archetype"
+    },
+    {
+      "step_number": 2,
+      "component": "HealthScorer",
+      "operation": "score_monetization",
+      "inputs": {
+        "archetype": "midcore",
+        "arpdau": 0.18,
+        "payer_conversion_rate": 4.5,
+        "whale_share_pct": 55.0
+      },
+      "output": {
+        "score": 18.0,
+        "details": {
+          "arpdau": 0.18,
+          "arpdau_thresholds": {
+            "min": 0.1,
+            "good": 0.25,
+            "max": 0.6
+          },
+          "arpdau_score": 7.67,
+          "payer_conversion_rate": 4.5,
+          "payer_thresholds": {
+            "min": 2.0,
+            "good": 5.0,
+            "max": 12.0
+          },
+          "payer_score": 7.33,
+          "whale_share_pct": 55.0,
+          "whale_thresholds": {
+            "healthy": 30,
+            "elevated": 45,
+            "concerning": 55,
+            "critical": 70
+          },
+          "whale_score": 3
+        }
+      },
+      "rule_applied": "monetization_balance"
+    },
+    {
+      "step_number": 3,
+      "component": "HealthScorer",
+      "operation": "score_trust",
+      "inputs": {
+        "trust_posture": "balanced",
+        "refund_rate": 2.2,
+        "complaint_rate": 1.5,
+        "friction_score": 6.5
+      },
+      "output": {
+        "score": 9.71,
+        "details": {
+          "trust_posture": "balanced",
+          "refund_rate": 2.2,
+          "refund_threshold": 2.0,
+          "refund_score": 4.5,
+          "complaint_rate": 1.5,
+          "complaint_threshold": 1.0,
+          "complaint_score": 2.0,
+          "friction_score_value": 6.5,
+          "friction_threshold": 6.0,
+          "friction_score_points": 3.21
+        }
+      },
+      "rule_applied": "trust_by_posture"
+    },
+    {
+      "step_number": 4,
+      "component": "HealthScorer",
+      "operation": "score_economy",
+      "inputs": {
+        "lifecycle_stage": "decline",
+        "economy_inflation_index": 1.08,
+        "offer_frequency_daily": 6.0
+      },
+      "output": {
+        "score": 19.0,
+        "details": {
+          "lifecycle_stage": "decline",
+          "economy_inflation_index": 1.08,
+          "inflation_thresholds": {
+            "deflation_warning": 0.95,
+            "stable_min": 0.98,
+            "stable_max": 1.05,
+            "inflation_warning": 1.1,
+            "inflation_critical": 1.2
+          },
+          "inflation_score": 12,
+          "offer_frequency_daily": 6.0,
+          "offer_threshold": 6,
+          "offer_score": 7.0
+        }
+      },
+      "rule_applied": "economy_health"
+    },
+    {
+      "step_number": 5,
+      "component": "HealthScorer",
+      "operation": "aggregate_final_score",
+      "inputs": {
+        "retention_score": 8.89,
+        "monetization_score": 18.0,
+        "trust_score": 9.71,
+        "economy_score": 19.0
+      },
+      "output": {
+        "total_health_score": 55.6
+      },
+      "rule_applied": null
+    },
+    {
+      "step_number": 6,
+      "component": "AntipatternDetector",
+      "operation": "antipattern_not_triggered",
+      "inputs": {
+        "pattern_id": "PREDATORY_LOOP",
+        "conditions_count": 3
+      },
+      "output": {
+        "detected": false,
+        "breached_count": 1,
+        "evidence": {
+          "whale_share_pct": {
+            "actual": 55.0,
+            "threshold": 50,
+            "operator": "gt",
+            "breached": true
+          },
+          "friction_score": {
+            "actual": 6.5,
+            "threshold": 7,
+            "operator": "gt",
+            "breached": false
+          },
+          "offer_frequency_daily": {
+            "actual": 6.0,
+            "threshold": 8,
+            "operator": "gt",
+            "breached": false
+          }
+        }
+      },
+      "rule_applied": "PREDATORY_LOOP"
+    },
+    {
+      "step_number": 7,
+      "component": "AntipatternDetector",
+      "operation": "antipattern_not_triggered",
+      "inputs": {
+        "pattern_id": "REWARD_IMBALANCE",
+        "conditions_count": 2
+      },
+      "output": {
+        "detected": false,
+        "breached_count": 1,
+        "evidence": {
+          "retention.d7": {
+            "actual": 10.0,
+            "threshold": 20,
+            "operator": "lt",
+            "breached": true
+          },
+          "payer_conversion_rate": {
+            "actual": 4.5,
+            "threshold": 10,
+            "operator": "gt",
+            "breached": false
+          }
+        }
+      },
+      "rule_applied": "REWARD_IMBALANCE"
+    },
+    {
+      "step_number": 8,
+      "component": "AntipatternDetector",
+      "operation": "antipattern_not_triggered",
+      "inputs": {
+        "pattern_id": "EXCESSIVE_FRICTION",
+        "conditions_count": 2
+      },
+      "output": {
+        "detected": false,
+        "breached_count": 0,
+        "evidence": {
+          "friction_score": {
+            "actual": 6.5,
+            "threshold": 8,
+            "operator": "gt",
+            "breached": false
+          },
+          "avg_session_length_min": {
+            "actual": 10.0,
+            "threshold": 5,
+            "operator": "lt",
+            "breached": false
+          }
+        }
+      },
+      "rule_applied": "EXCESSIVE_FRICTION"
+    },
+    {
+      "step_number": 9,
+      "component": "AntipatternDetector",
+      "operation": "antipattern_not_triggered",
+      "inputs": {
+        "pattern_id": "WHALE_DEPENDENCY",
+        "conditions_count": 1
+      },
+      "output": {
+        "detected": false,
+        "breached_count": 0,
+        "evidence": {
+          "whale_share_pct": {
+            "actual": 55.0,
+            "threshold": 60,
+            "operator": "gt",
+            "breached": false
+          }
+        }
+      },
+      "rule_applied": "WHALE_DEPENDENCY"
+    },
+    {
+      "step_number": 10,
+      "component": "AntipatternDetector",
+      "operation": "skip_rule_context_mismatch",
+      "inputs": {
+        "pattern_id": "AGGRESSIVE_MONETIZATION_EARLY",
+        "context_requirements": "{'lifecycle_stage': [<LifecycleStage.SOFT_LAUNCH: 'soft_launch'>]}"
+      },
+      "output": {
+        "skipped": true,
+        "reason": "context_mismatch"
+      },
+      "rule_applied": "AGGRESSIVE_MONETIZATION_EARLY"
+    },
+    {
+      "step_number": 11,
+      "component": "AntipatternDetector",
+      "operation": "skip_rule_context_mismatch",
+      "inputs": {
+        "pattern_id": "TRUST_DRIFT",
+        "context_requirements": "{'trust_posture': [<TrustPosture.CONSERVATIVE: 'conservative'>]}"
+      },
+      "output": {
+        "skipped": true,
+        "reason": "context_mismatch"
+      },
+      "rule_applied": "TRUST_DRIFT"
+    },
+    {
+      "step_number": 12,
+      "component": "AntipatternDetector",
+      "operation": "antipattern_not_triggered",
+      "inputs": {
+        "pattern_id": "ECONOMY_HYPERINFLATION",
+        "conditions_count": 1
+      },
+      "output": {
+        "detected": false,
+        "breached_count": 0,
+        "evidence": {
+          "economy_inflation_index": {
+            "actual": 1.08,
+            "threshold": 1.2,
+            "operator": "gt",
+            "breached": false
+          }
+        }
+      },
+      "rule_applied": "ECONOMY_HYPERINFLATION"
+    },
+    {
+      "step_number": 13,
+      "component": "AntipatternDetector",
+      "operation": "antipattern_not_triggered",
+      "inputs": {
+        "pattern_id": "SESSION_EXHAUSTION",
+        "conditions_count": 2
+      },
+      "output": {
+        "detected": false,
+        "breached_count": 0,
+        "evidence": {
+          "avg_session_length_min": {
+            "actual": 10.0,
+            "threshold": 3,
+            "operator": "lt",
+            "breached": false
+          },
+          "offer_frequency_daily": {
+            "actual": 6.0,
+            "threshold": 6,
+            "operator": "gt",
+            "breached": false
+          }
+        }
+      },
+      "rule_applied": "SESSION_EXHAUSTION"
+    },
+    {
+      "step_number": 14,
+      "component": "AntipatternDetector",
+      "operation": "antipattern_not_triggered",
+      "inputs": {
+        "pattern_id": "CONVERSION_MANIPULATION",
+        "conditions_count": 1
+      },
+      "output": {
+        "detected": false,
+        "breached_count": 0,
+        "evidence": {
+          "payer_conversion_rate": {
+            "actual": 4.5,
+            "threshold": 25,
+            "operator": "gt",
+            "breached": false
+          }
+        }
+      },
+      "rule_applied": "CONVERSION_MANIPULATION"
+    },
+    {
+      "step_number": 15,
+      "component": "AntipatternDetector",
+      "operation": "summarize_detections",
+      "inputs": {
+        "total_rules_evaluated": 9
+      },
+      "output": {
+        "antipatterns_detected": 0,
+        "pattern_ids": []
+      },
+      "rule_applied": null
+    },
+    {
+      "step_number": 16,
+      "component": "RecommendationGenerator",
+      "operation": "recommendation_from_health",
+      "inputs": {
+        "component": "retention",
+        "score": 8.89,
+        "threshold": 15
+      },
+      "output": {
+        "action_id": "IMPROVE_RETENTION_METRICS"
+      },
+      "rule_applied": "low_retention_score"
+    },
+    {
+      "step_number": 17,
+      "component": "RecommendationGenerator",
+      "operation": "finalize_recommendations",
+      "inputs": {
+        "total_generated": 1,
+        "after_dedup": 1
+      },
+      "output": {
+        "final_count": 1,
+        "action_ids": [
+          "IMPROVE_RETENTION_METRICS"
+        ],
+        "priorities": [
+          "high"
+        ]
+      },
+      "rule_applied": null
+    }
+  ],
+  "ai_narrative": "The midcore game 'empire-conquest-online' in decline phase shows concerning strategy health (score: 55.6/100). No significant anti-patterns detected. Top priority action: Investigate and address retention decline",
+  "ai_questions": null,
+  "shadow_mode": false
+}

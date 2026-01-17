@@ -1,0 +1,431 @@
+{
+  "evaluation_id": "eval-a3b4cd2fb512",
+  "timestamp": "2026-01-17T21:26:22.649551",
+  "ruleset_version": "1.0.0",
+  "game_id": "adventure-quest-new",
+  "snapshot_id": "snap-launch-001",
+  "current_posture": {
+    "health_score": 88.66,
+    "risk_level": "low",
+    "lifecycle_fit": 100.0,
+    "trust_alignment": 100.0,
+    "retention_score": 22.81,
+    "monetization_score": 17.6,
+    "trust_score": 23.25,
+    "economy_score": 25.0
+  },
+  "detected_antipatterns": [],
+  "recommendations": [],
+  "confidence": {
+    "score": 100.0,
+    "calibration_note": "Full data available. No anti-patterns detected. Evaluated with ruleset v1.0.0.",
+    "data_completeness": 100.0,
+    "rule_coverage": 100.0
+  },
+  "explanation_trace": [
+    {
+      "step_number": 1,
+      "component": "HealthScorer",
+      "operation": "score_retention",
+      "inputs": {
+        "archetype": "casual",
+        "retention": {
+          "d1": 48.0,
+          "d7": 22.0,
+          "d30": 10.0
+        }
+      },
+      "output": {
+        "score": 22.81,
+        "details": {
+          "d1_actual": 48.0,
+          "d1_threshold": 40,
+          "d1_ratio": 1.2,
+          "d7_actual": 22.0,
+          "d7_threshold": 15,
+          "d7_ratio": 1.467,
+          "d30_actual": 10.0,
+          "d30_threshold": 5,
+          "d30_ratio": 1.5,
+          "weighted_ratio": 1.368
+        }
+      },
+      "rule_applied": "retention_by_archetype"
+    },
+    {
+      "step_number": 2,
+      "component": "HealthScorer",
+      "operation": "score_monetization",
+      "inputs": {
+        "archetype": "casual",
+        "arpdau": 0.05,
+        "payer_conversion_rate": 1.8,
+        "whale_share_pct": 25.0
+      },
+      "output": {
+        "score": 17.6,
+        "details": {
+          "arpdau": 0.05,
+          "arpdau_thresholds": {
+            "min": 0.05,
+            "good": 0.12,
+            "max": 0.3
+          },
+          "arpdau_score": 5.0,
+          "payer_conversion_rate": 1.8,
+          "payer_thresholds": {
+            "min": 1.0,
+            "good": 3.0,
+            "max": 8.0
+          },
+          "payer_score": 5.6,
+          "whale_share_pct": 25.0,
+          "whale_thresholds": {
+            "healthy": 30,
+            "elevated": 45,
+            "concerning": 55,
+            "critical": 70
+          },
+          "whale_score": 7
+        }
+      },
+      "rule_applied": "monetization_balance"
+    },
+    {
+      "step_number": 3,
+      "component": "HealthScorer",
+      "operation": "score_trust",
+      "inputs": {
+        "trust_posture": "conservative",
+        "refund_rate": 0.5,
+        "complaint_rate": 0.2,
+        "friction_score": 3.0
+      },
+      "output": {
+        "score": 23.25,
+        "details": {
+          "trust_posture": "conservative",
+          "refund_rate": 0.5,
+          "refund_threshold": 1.0,
+          "refund_score": 10,
+          "complaint_rate": 0.2,
+          "complaint_threshold": 0.5,
+          "complaint_score": 8,
+          "friction_score_value": 3.0,
+          "friction_threshold": 4.0,
+          "friction_score_points": 5.25
+        }
+      },
+      "rule_applied": "trust_by_posture"
+    },
+    {
+      "step_number": 4,
+      "component": "HealthScorer",
+      "operation": "score_economy",
+      "inputs": {
+        "lifecycle_stage": "soft_launch",
+        "economy_inflation_index": 1.0,
+        "offer_frequency_daily": 2.0
+      },
+      "output": {
+        "score": 25,
+        "details": {
+          "lifecycle_stage": "soft_launch",
+          "economy_inflation_index": 1.0,
+          "inflation_thresholds": {
+            "deflation_warning": 0.95,
+            "stable_min": 0.98,
+            "stable_max": 1.05,
+            "inflation_warning": 1.1,
+            "inflation_critical": 1.2
+          },
+          "inflation_score": 15,
+          "offer_frequency_daily": 2.0,
+          "offer_threshold": 3,
+          "offer_score": 10
+        }
+      },
+      "rule_applied": "economy_health"
+    },
+    {
+      "step_number": 5,
+      "component": "HealthScorer",
+      "operation": "aggregate_final_score",
+      "inputs": {
+        "retention_score": 22.81,
+        "monetization_score": 17.6,
+        "trust_score": 23.25,
+        "economy_score": 25
+      },
+      "output": {
+        "total_health_score": 88.66
+      },
+      "rule_applied": null
+    },
+    {
+      "step_number": 6,
+      "component": "AntipatternDetector",
+      "operation": "antipattern_not_triggered",
+      "inputs": {
+        "pattern_id": "PREDATORY_LOOP",
+        "conditions_count": 3
+      },
+      "output": {
+        "detected": false,
+        "breached_count": 0,
+        "evidence": {
+          "whale_share_pct": {
+            "actual": 25.0,
+            "threshold": 50,
+            "operator": "gt",
+            "breached": false
+          },
+          "friction_score": {
+            "actual": 3.0,
+            "threshold": 7,
+            "operator": "gt",
+            "breached": false
+          },
+          "offer_frequency_daily": {
+            "actual": 2.0,
+            "threshold": 8,
+            "operator": "gt",
+            "breached": false
+          }
+        }
+      },
+      "rule_applied": "PREDATORY_LOOP"
+    },
+    {
+      "step_number": 7,
+      "component": "AntipatternDetector",
+      "operation": "antipattern_not_triggered",
+      "inputs": {
+        "pattern_id": "REWARD_IMBALANCE",
+        "conditions_count": 2
+      },
+      "output": {
+        "detected": false,
+        "breached_count": 0,
+        "evidence": {
+          "retention.d7": {
+            "actual": 22.0,
+            "threshold": 20,
+            "operator": "lt",
+            "breached": false
+          },
+          "payer_conversion_rate": {
+            "actual": 1.8,
+            "threshold": 10,
+            "operator": "gt",
+            "breached": false
+          }
+        }
+      },
+      "rule_applied": "REWARD_IMBALANCE"
+    },
+    {
+      "step_number": 8,
+      "component": "AntipatternDetector",
+      "operation": "antipattern_not_triggered",
+      "inputs": {
+        "pattern_id": "EXCESSIVE_FRICTION",
+        "conditions_count": 2
+      },
+      "output": {
+        "detected": false,
+        "breached_count": 0,
+        "evidence": {
+          "friction_score": {
+            "actual": 3.0,
+            "threshold": 8,
+            "operator": "gt",
+            "breached": false
+          },
+          "avg_session_length_min": {
+            "actual": 18.0,
+            "threshold": 5,
+            "operator": "lt",
+            "breached": false
+          }
+        }
+      },
+      "rule_applied": "EXCESSIVE_FRICTION"
+    },
+    {
+      "step_number": 9,
+      "component": "AntipatternDetector",
+      "operation": "antipattern_not_triggered",
+      "inputs": {
+        "pattern_id": "WHALE_DEPENDENCY",
+        "conditions_count": 1
+      },
+      "output": {
+        "detected": false,
+        "breached_count": 0,
+        "evidence": {
+          "whale_share_pct": {
+            "actual": 25.0,
+            "threshold": 60,
+            "operator": "gt",
+            "breached": false
+          }
+        }
+      },
+      "rule_applied": "WHALE_DEPENDENCY"
+    },
+    {
+      "step_number": 10,
+      "component": "AntipatternDetector",
+      "operation": "antipattern_not_triggered",
+      "inputs": {
+        "pattern_id": "AGGRESSIVE_MONETIZATION_EARLY",
+        "conditions_count": 1
+      },
+      "output": {
+        "detected": false,
+        "breached_count": 0,
+        "evidence": {
+          "offer_frequency_daily": {
+            "actual": 2.0,
+            "threshold": 5,
+            "operator": "gt",
+            "breached": false
+          }
+        }
+      },
+      "rule_applied": "AGGRESSIVE_MONETIZATION_EARLY"
+    },
+    {
+      "step_number": 11,
+      "component": "AntipatternDetector",
+      "operation": "antipattern_not_triggered",
+      "inputs": {
+        "pattern_id": "TRUST_DRIFT",
+        "conditions_count": 2
+      },
+      "output": {
+        "detected": false,
+        "breached_count": 0,
+        "evidence": {
+          "refund_rate": {
+            "actual": 0.5,
+            "threshold": 3.0,
+            "operator": "gt",
+            "breached": false
+          },
+          "complaint_rate": {
+            "actual": 0.2,
+            "threshold": 2.0,
+            "operator": "gt",
+            "breached": false
+          }
+        }
+      },
+      "rule_applied": "TRUST_DRIFT"
+    },
+    {
+      "step_number": 12,
+      "component": "AntipatternDetector",
+      "operation": "antipattern_not_triggered",
+      "inputs": {
+        "pattern_id": "ECONOMY_HYPERINFLATION",
+        "conditions_count": 1
+      },
+      "output": {
+        "detected": false,
+        "breached_count": 0,
+        "evidence": {
+          "economy_inflation_index": {
+            "actual": 1.0,
+            "threshold": 1.2,
+            "operator": "gt",
+            "breached": false
+          }
+        }
+      },
+      "rule_applied": "ECONOMY_HYPERINFLATION"
+    },
+    {
+      "step_number": 13,
+      "component": "AntipatternDetector",
+      "operation": "antipattern_not_triggered",
+      "inputs": {
+        "pattern_id": "SESSION_EXHAUSTION",
+        "conditions_count": 2
+      },
+      "output": {
+        "detected": false,
+        "breached_count": 0,
+        "evidence": {
+          "avg_session_length_min": {
+            "actual": 18.0,
+            "threshold": 3,
+            "operator": "lt",
+            "breached": false
+          },
+          "offer_frequency_daily": {
+            "actual": 2.0,
+            "threshold": 6,
+            "operator": "gt",
+            "breached": false
+          }
+        }
+      },
+      "rule_applied": "SESSION_EXHAUSTION"
+    },
+    {
+      "step_number": 14,
+      "component": "AntipatternDetector",
+      "operation": "antipattern_not_triggered",
+      "inputs": {
+        "pattern_id": "CONVERSION_MANIPULATION",
+        "conditions_count": 1
+      },
+      "output": {
+        "detected": false,
+        "breached_count": 0,
+        "evidence": {
+          "payer_conversion_rate": {
+            "actual": 1.8,
+            "threshold": 25,
+            "operator": "gt",
+            "breached": false
+          }
+        }
+      },
+      "rule_applied": "CONVERSION_MANIPULATION"
+    },
+    {
+      "step_number": 15,
+      "component": "AntipatternDetector",
+      "operation": "summarize_detections",
+      "inputs": {
+        "total_rules_evaluated": 9
+      },
+      "output": {
+        "antipatterns_detected": 0,
+        "pattern_ids": []
+      },
+      "rule_applied": null
+    },
+    {
+      "step_number": 16,
+      "component": "RecommendationGenerator",
+      "operation": "finalize_recommendations",
+      "inputs": {
+        "total_generated": 0,
+        "after_dedup": 0
+      },
+      "output": {
+        "final_count": 0,
+        "action_ids": [],
+        "priorities": []
+      },
+      "rule_applied": null
+    }
+  ],
+  "ai_narrative": "The casual game 'adventure-quest-new' in soft_launch phase shows healthy strategy health (score: 88.7/100). No significant anti-patterns detected.",
+  "ai_questions": null,
+  "shadow_mode": false
+}

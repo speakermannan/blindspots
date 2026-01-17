@@ -1,0 +1,22 @@
+{
+  "game_id": "puzzle-gems-deluxe",
+  "snapshot_id": "snap-healthy-001",
+  "archetype": "casual",
+  "lifecycle_stage": "maturity",
+  "trust_posture": "balanced",
+  "arpdau": 0.12,
+  "payer_conversion_rate": 3.2,
+  "whale_share_pct": 32.0,
+  "retention": {
+    "d1": 45.0,
+    "d7": 20.0,
+    "d30": 9.0
+  },
+  "refund_rate": 0.8,
+  "complaint_rate": 0.3,
+  "offer_frequency_daily": 3.5,
+  "friction_score": 4.0,
+  "avg_session_length_min": 15.0,
+  "economy_inflation_index": 1.02,
+  "notes": "Healthy casual game in maturity phase with balanced monetization"
+}
